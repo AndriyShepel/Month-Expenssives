@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}
+    <h1>Total price</h1>
+{% endblock %}
+{% block content %}
+    <table>
+        <thead>
+            <tr>
+                <th>Week 1</th>
+                <th>Week 2</th>
+                <th>Week 3</th>
+                <th>Week 4</th>
+                <th>Last Month Days</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    {% if week_1 %}
+                        {{ week_1 }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </td>
+                <td>
+                    {% if week_2 %}
+                        {{ week_2 }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </td>
+                <td>
+                    {% if week_3 %}
+                        {{ week_3 }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </td>
+                <td>
+                    {% if week_4 %}
+                        {{ week_4 }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </td>
+                <td>
+                    {% if last_days %}
+                        {{ last_days }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- <canvas id="MyChart" width="10" height="10"></canvas>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+    <script>
+        let ctx = document.querySelector("#MyChart").getContext("2d");
+        ctx.canvas.parentNode.style.height = "500px";
+        ctx.canvas.parentNode.style.width = "500px";
+        let MyChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: ["week 1", "week 2", "week 3", "week 4", "last days"],
+                datasets: [{
+                    label: "Weeks",
+                    data: [0, 190, 70, 0, 0, 0],
+                    backgroundColor: [
+                        "lightgreen",
+                        "green",
+                        "darkolivegreen",
+                        "forestgreen",
+                        "darkgreen"
+                    ],
+                    borderColor: [
+                        "lightgreen",
+                        "green",
+                        "darkolivegreen",
+                        "forestgreen",
+                        "darkgreen"
+                    ],
+                    borderWidth: 7
+                }] 
+            },
+            options: {
+                maintainAspectRatio: false
+            }
+        })
+    </script> -->
+{% endblock %}

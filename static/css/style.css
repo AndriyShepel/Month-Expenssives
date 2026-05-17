@@ -1,0 +1,110 @@
+header {
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: rgb(131, 162, 5);
+}
+
+h4 {
+    color: darkolivegreen
+}
+
+form {
+    display: flex;
+    border-radius: 12px;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 300px;
+    margin-bottom: 20px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e5dfe4;
+}
+
+button {
+    background-color:darkolivegreen;
+    border-radius: 12px;
+    color: white
+}
+
+button:hover {
+    background-color:darkgreen;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.headline {
+    color: darkolivegreen;
+    border-color: black;
+}
+
+img {
+    width: 30px;
+    height: 30px;
+    display: block;
+    margin: 10px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    margin: 20px 0;
+    font-size: 16px;
+    background-color: white;
+}
+
+th {
+    background-color: rgb(131, 162, 5);;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid black;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+select {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    background-color: rgb(131, 162, 5);;
+    cursor: pointer;
+}
+
+.flash {
+    padding: 5px;
+    margin: 10px 0;
+    border-radius: 12px;
+    background-color: lightpink;
+    color: darkred;
+    font-weight: bold;
+}
+
+.delete {
+    background-color:red;
+    border-radius: 5px;
+    color: white
+}
+
+.delete:hover {
+    background-color:darkred;
+}

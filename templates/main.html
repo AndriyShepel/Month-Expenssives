@@ -1,18 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Month Expenssives</h1>
-
-    <form>
-        <input type="text" name="name" plaseholder="expensse name" required>
-        <input type="number" name="price" plaseholder="expensse price" required>
-        <input type="text" name="category" plaseholder="expensse category" required>
+{% extends 'base.html' %}
+{% block title %}
+    <h1>Month Expenses</h1>
+{% endblock %}
+{% block content %}
+    <h4>Add Expense:</h4>
+    <form method="Post">
+        <input type="text" name="name" placeholder="expense name" required>
+        <input type="number" name="price" placeholder="expense price" required>
+        <input type="text" name="category" placeholder="expense category" required>
         <button type="submit">Відправити</button>
     </form>
-</body>
-</html>
+
+    <h4>Filter:</h4>
+    <form method="Get">
+        <select name="filter">
+            <option value="all" {% if choice_category=='all' %} selected {% endif %}>All</option>
+            {% for row in categories %}
+                <option value="{{ row.category }}" {% if choice_category==row.category %} selected {% endif %}>{{ row.category.title() }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Застосувати</button>
+    </form>
+
+    <h4>All Expenses:</h4>
+    <table border="3px" cellpadding="7px" cellspacing="6px">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in expenssive %}
+                <tr>
+                    <td>{{ item['name'] }}</td>
+                    <td>{{ item['price'] }}</td>
+                    <td>{{ item['category'] }}</td>
+                    <td>{{ item['date'] }}</td>
+                    <td>
+                        <a href="{{ url_for('delete', name=item['name']) }}">
+                            <button class="delete" type="submit">Delete</button>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
