@@ -4,12 +4,20 @@ from functions_db import *
 from database import init_db
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
+import string
+import random
+from send_message import send_email, from_email, password
 
 
 app = Flask(__name__)
 init_db()
 app.secret_key = ("#%Pyt-hon&*")
 user_date = date.today()
+
+def generate_password():
+    characters = string.ascii_letters + string.digits
+    password = "".join(random.choice(characters) for result in range(8))
+    return password
 
 def is_logged():
     return 'company_name' in session
@@ -85,6 +93,7 @@ def delete(name):
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    email = request.args.get("email")
     if request.method == 'POST':
         name_company = request.form.get('login')
         password = request.form.get('password')
@@ -95,8 +104,9 @@ def login():
             return redirect(url_for("login"))
         
         if not check_password_hash(company.password, password):
-            flash('Пароль некоректний!')
-            return redirect(url_for("login"))
+            company.password = password
+            flash("Пароль некоректний!")
+            return redirect(url_for("login", email=name_company))
         
 
         session['company_name'] = company.name
@@ -104,7 +114,7 @@ def login():
         flash(f'Вітаємо, {company.name}!')
         return redirect(url_for("main"))
 
-    return render_template('login.html')
+    return render_template('login.html', login=email)
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -126,6 +136,20 @@ def register():
 
     return render_template('register.html')
 
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+@app.route("/restore_password/<email>")
+def restore_password(email):
+    if email:
+        new_password = generate_password()
+        restore_user_password(name=email, user_password=generate_password_hash(new_password))
+        send_email(subject="Відновлення пароля",
+                    body=f"Ваш новий пароль {new_password}",
+                    to_email=email,
+                    from_email=from_email,
+                    password=new_password)
+        
+    return redirect(url_for("login"))
+
+# if __name__ == "__main__":
+#     port = int(os.environ.get("PORT", 5000))
+#     app.run(host="0.0.0.0", port=port)
+app.run(debug=True)

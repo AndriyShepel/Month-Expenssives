@@ -44,3 +44,6 @@ def prices_of_last_days(company_id: int):
 
 def delete_expenssive(expenssive_id: int):
     Expenssive.delete().where(Expenssive.id == expenssive_id).execute()
+
+def restore_user_password(name: str, user_password: str):
+    Company.update(password=user_password).where(Company.name == name).execute()
