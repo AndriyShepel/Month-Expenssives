@@ -7,6 +7,7 @@ import os
 import string
 import random
 from send_message import send_email, from_email, password
+import time
 
 
 app = Flask(__name__)
@@ -136,18 +137,38 @@ def register():
 
     return render_template('register.html')
 
-@app.route("/restore_password/<email>")
+@app.route("/restore_password/<email>", methods=["GET", "POST"])
 def restore_password(email):
-    if email:
+
+    company = get_company_by_name(email)
+
+    timer_seconds = 30
+
+    if "restore_password" not in session:
         new_password = generate_password()
+        session["restore_password"] = new_password
+        session["restore_time"] = time.time()
         restore_user_password(name=email, user_password=generate_password_hash(new_password))
-        send_email(subject="Відновлення пароля",
-                    body=f"Ваш новий пароль {new_password}",
-                    to_email=email,
-                    from_email=from_email,
-                    password=new_password)
-        
-    return redirect(url_for("login"))
+    
+    new_password = session["restore_password"]
+
+    if time.time() - session["restore_time"] > 30:
+        session.pop("restore_password", None)
+        session.pop("restore_time", None)
+                
+    if request.method == "POST":
+        user_password = request.form.get("new_password")
+
+        if not check_password_hash(company.password, user_password):
+            flash(f"Некоректний пароль!")
+                        
+        else:
+            flash(f"Введіть новий пароль")
+            return redirect(url_for("login"))
+           
+    return render_template("restore_password.html", new_password=new_password,
+                            timer_seconds=timer_seconds,
+                            login_url=url_for("login"))
 
 # if __name__ == "__main__":
 #     port = int(os.environ.get("PORT", 5000))
